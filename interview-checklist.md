@@ -36,14 +36,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+
+2.In handbook_search.py, search() finds the top 5 rules and found_rule_ids() uses plain Python to keep only real IDs. In my test "meal limit" cited FIN-001 (0.72 score), while fake rule FIN-099 showed no source.
+
 3.
 
-4.In `gemini_client.py`, `call_gemini()` tries calling Gemini 3 times if there is an error, waiting 1 second and then 2 seconds. If all 3 tries fail, it raises `GeminiAPIError`, and `handler.py` shows a friendly message to the user instead of crashing. I tested this by turning off my Wi-Fi and asking a question in the browser.
+4.In gemini_client.py, call_gemini() tries calling Gemini 3 times if there is an error, waiting 1 second and then 2 seconds. If all 3 tries fail it raises GeminiAPIError and handler.py shows a friendly message to the user instead of crashing. I tested this by turning off my Wi-Fi and asking a question in the browser.
 
 5.
-6.
 
-7.For the question "What is FinnacleDesk?", it used 83 tokens (44 input and 39 output) and took about 1 to 2 seconds. I read these real token numbers directly from `usage_metadata` in the Gemini response, and `@traceable` sends the tokens and cost to LangSmith.
+6.handbook_search.py uses vector top-k search (TOP_K = 5) in ChromaDB to match by meaning and a Python set in found_rule_ids() to check real rule IDs in one step.
 
-8.
+7.For the question "What is FinnacleDesk?", it used 83 tokens (44 input and 39 output) and took about 1 to 2 seconds. I read these real token numbers directly from usage_metadata in the Gemini response, and @traceable sends the tokens and cost to LangSmith.
+In Module 2 build_index.py embeds the 12 rules once, so each question only embeds the query and searches locally before calling Gemini.
+
+8.I wrote split_into_rules() in build_index.py (12 rules) and search()/found_rule_ids() in handbook_search.py; the rest was given. I used Kiro (guide-docs), rejected its Q2 suggestion to stop at non-rule headings and kept the missing-index error visible.
