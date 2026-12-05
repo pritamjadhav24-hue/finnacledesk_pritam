@@ -38,8 +38,12 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+
+4.In `gemini_client.py`, `call_gemini()` tries calling Gemini 3 times if there is an error, waiting 1 second and then 2 seconds. If all 3 tries fail, it raises `GeminiAPIError`, and `handler.py` shows a friendly message to the user instead of crashing. I tested this by turning off my Wi-Fi and asking a question in the browser.
+
 5.
 6.
-7.
+
+7.For the question "What is FinnacleDesk?", it used 83 tokens (44 input and 39 output) and took about 1 to 2 seconds. I read these real token numbers directly from `usage_metadata` in the Gemini response, and `@traceable` sends the tokens and cost to LangSmith.
+
 8.
