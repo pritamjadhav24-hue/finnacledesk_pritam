@@ -35,15 +35,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.(3a):The chat page sends messages to handle() which talks to Gemini and our MCP tool server through mcp_runtime.py. Keeping tools in separate server keeps private data logic clean. Now I wouldn't add heavy database because for now a small CSV is enough.
 
 2.In handbook_search.py, search() finds the top 5 rules and found_rule_ids() uses plain Python to keep only real IDs. In my test "meal limit" cited FIN-001 (0.72 score), while fake rule FIN-099 showed no source.
 
-3.
+3.(3a):Now I made sure employee can never see other employee's claims. when I run 'tools_check.py --as E017' it showed me only 1 claim EXP-0033 and '--as E999' showed 0.
 
 4.In gemini_client.py, call_gemini() tries calling Gemini 3 times if there is an error, waiting 1 second and then 2 seconds. If all 3 tries fail it raises GeminiAPIError and handler.py shows a friendly message to the user instead of crashing. I tested this by turning off my Wi-Fi and asking a question in the browser.
 
-5.
+5.(3a):only dummy test data from CSV goes to the model and my API keys stays safe in env. who is  asking came from system not from user's chats so no one can fool the AI.
 
 6.handbook_search.py uses vector top-k search (TOP_K = 5) in ChromaDB to match by meaning and a Python set in found_rule_ids() to check real rule IDs in one step.
 
@@ -51,3 +51,4 @@ For each question, write two or three sentences in your own words, with one real
 In Module 2 build_index.py embeds the 12 rules once, so each question only embeds the query and searches locally before calling Gemini.
 
 8.I wrote split_into_rules() in build_index.py (12 rules) and search()/found_rule_ids() in handbook_search.py; the rest was given. I used Kiro (guide-docs), rejected its Q2 suggestion to stop at non-rule headings and kept the missing-index error visible.
+(3a):I built get_my_expense_claims in server.py while mcp_runtime.py and the 7 tests in test_module3a.py were given.
