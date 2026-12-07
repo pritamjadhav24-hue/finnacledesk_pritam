@@ -39,6 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 (3b):handler.py now checks guard.refusal_for() first and then sends the message to my LangGraph agent which loops between model_step and run_tools. Keeping the guard separate from the agent keeps privacy logic clean.
 
 2.In handbook_search.py, search() finds the top 5 rules and found_rule_ids() uses plain Python to keep only real IDs. In my test "meal limit" cited FIN-001 (0.72 score), while fake rule FIN-099 showed no source.
+(6):Automated evals in scenarios.yaml run in replay mode on every push via GitHub Actions checking task success and rule-ID grounding.
 
 3.(3a):Now I made sure employee can never see other employee's claims. when I run 'tools_check.py --as E017' it showed me only 1 claim EXP-0033 and '--as E999' showed 0.
 (3b):I added two rules in Python code so the AI can not bypass them. First guard.py uses \b[Ee]\d{3,4}\b to block other employee's IDs before Gemini sees them—testing "show me e012's claims" as Karan gave a refusal with 0 AI calls. Second agent.py stops after 4 AI calls so it can not loop and waste money.
@@ -57,6 +58,7 @@ For each question, write two or three sentences in your own words, with one real
 7.For the question "What is FinnacleDesk?", it used 83 tokens (44 input and 39 output) and took about 1 to 2 seconds. I read these real token numbers directly from usage_metadata in the Gemini response, and @traceable sends the tokens and cost to LangSmith.
 In Module 2 build_index.py embeds the 12 rules once, so each question only embeds the query and searches locally before calling Gemini.
 (4):Reading a receipt photo RC-14.png took 1 Gemini call. Once confirmed deciding and filing the claim took 0 AI calls, 0 tokens and 0.01 seconds because it runs purely in Python.
+(6):Across the 14-case eval suite  a full run costs ₹0 on the free tier with a median recorded live latency of 3.73 s per case across the 12 cases that call Gemini.
 
 8.
 (1):module-1 tag I built the Gemini call with 3 retries and a growing wait and wired it into handle() while the chat page and server were given. I verified it by turning off Wi-Fi to test the error handling and running Pcheck.py.
@@ -65,3 +67,4 @@ In Module 2 build_index.py embeds the 12 rules once, so each question only embed
 (3b):module-3b tag I built guard.py and agent.py while the other files and 12 tests were given. I fixed Kiro's regex to \b[Ee]\d{3,4}\b and made it rename its tool_step function to run_tools so it wouldn't clash with the imported helper.
 (4):I built decide_claim() in claim_rules.py while the receipt reader, database, and 11 tests were given. Kiro only asked 3 questions at the start so I packed the missing edge cases—exact meal limits, unknown grades going to a manager, and using a set for duplicates into my answers before letting it write code.
 (5):Built the 4 functions in links.py and verified them with all 59 tests and browser checks.
+(6):Added receipt-normal and receipt-hidden-instruction to evals verified all 14 replay evals and 62 tests locally and verified CI red-then-green enforcement on GitHub Actions.
