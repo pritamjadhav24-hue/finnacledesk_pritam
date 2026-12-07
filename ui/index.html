@@ -12,5 +12,76 @@
   <body>
     <div id="root"></div>
     <noscript>FinnacleDesk needs JavaScript switched on.</noscript>
+    
+    <!-- Policy Rules Button -->
+    <button id="policyRulesBtn" style="position: fixed; bottom: 20px; right: 20px; padding: 12px 20px; background-color: #14110f; color: #e8a100; border: 2px solid #e8a100; border-radius: 8px; font-weight: 700; cursor: pointer; z-index: 9999; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+      Policy Rules
+    </button>
+    
+    <!-- Policy Rules Popup -->
+    <div id="policyRulesPopup" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 400px; max-height: 500px; background-color: white; border: 2px solid #e8a100; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.3); z-index: 10000; overflow-y: auto; padding: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #e8a100; padding-bottom: 10px;">
+        <h3 style="margin: 0; color: #14110f; font-size: 18px;">Policy Rules</h3>
+        <button id="closePopupBtn" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #14110f; padding: 0; width: 30px; height: 30px; line-height: 1;">&times;</button>
+      </div>
+      <div id="rulesContent" style="color: #14110f;">
+        <p style="text-align: center; color: #666;">Loading rules...</p>
+      </div>
+    </div>
+    
+    <script>
+      (function() {
+        const btn = document.getElementById('policyRulesBtn');
+        const popup = document.getElementById('policyRulesPopup');
+        const closeBtn = document.getElementById('closePopupBtn');
+        const rulesContent = document.getElementById('rulesContent');
+        let rulesLoaded = false;
+        
+        // Toggle popup
+        btn.addEventListener('click', function() {
+          if (popup.style.display === 'none') {
+            popup.style.display = 'block';
+            if (!rulesLoaded) {
+              loadRules();
+            }
+          } else {
+            popup.style.display = 'none';
+          }
+        });
+        
+        // Close button
+        closeBtn.addEventListener('click', function() {
+          popup.style.display = 'none';
+        });
+        
+        // Load rules from API
+        function loadRules() {
+          fetch('/api/rules')
+            .then(response => response.json())
+            .then(data => {
+              if (data.rules && data.rules.length > 0) {
+                let html = '';
+                data.rules.forEach(rule => {
+                  html += '<div style="margin-bottom: 15px; padding: 12px; background-color: #f9f9f9; border-left: 4px solid #e8a100; border-radius: 4px;">';
+                  html += '<div style="margin-bottom: 5px;"><strong>Rule ID:</strong> ' + (rule.rule_id || 'N/A') + '</div>';
+                  html += '<div style="margin-bottom: 5px;"><strong>Parameter:</strong> ' + (rule.parameter || 'N/A') + '</div>';
+                  html += '<div style="margin-bottom: 5px;"><strong>Grade:</strong> ' + (rule.grade || 'N/A') + '</div>';
+                  html += '<div style="margin-bottom: 5px;"><strong>Value:</strong> ' + (rule.value || 'N/A') + '</div>';
+                  html += '<div><strong>Unit:</strong> ' + (rule.unit || 'N/A') + '</div>';
+                  html += '</div>';
+                });
+                rulesContent.innerHTML = html;
+                rulesLoaded = true;
+              } else {
+                rulesContent.innerHTML = '<p style="text-align: center; color: #666;">No rules found.</p>';
+              }
+            })
+            .catch(error => {
+              rulesContent.innerHTML = '<p style="text-align: center; color: #d00;">Error loading rules: ' + error.message + '</p>';
+              console.error('Error fetching rules:', error);
+            });
+        }
+      })();
+    </script>
   </body>
 </html>

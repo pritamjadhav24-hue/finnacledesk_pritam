@@ -150,6 +150,29 @@ async def root():
     return FileResponse(index_path)
 
 
+@app.get("/api/rules")
+async def get_rules():
+    """
+    Get rules list from CSV.
+    Returns JSON object with rules array.
+    """
+    try:
+        csv_path = Path("data/rule_card.csv")
+        
+        with open(csv_path, "r", encoding="utf-8") as f:
+            rules_list = list(csv.DictReader(f))
+        
+        logger.info(f"Loaded {len(rules_list)} rules from CSV")
+        return {"rules": rules_list}
+        
+    except FileNotFoundError:
+        logger.error("rule_card.csv not found")
+        raise HTTPException(status_code=500, detail="Rule data not found")
+    except Exception as e:
+        logger.error(f"Error reading rule_card.csv: {e}")
+        raise HTTPException(status_code=500, detail="Error loading rule data")
+
+
 # Entry point
 if __name__ == "__main__":
     import uvicorn
