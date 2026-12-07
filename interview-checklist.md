@@ -43,6 +43,7 @@ For each question, write two or three sentences in your own words, with one real
 3.(3a):Now I made sure employee can never see other employee's claims. when I run 'tools_check.py --as E017' it showed me only 1 claim EXP-0033 and '--as E999' showed 0.
 (3b):I added two rules in Python code so the AI can not bypass them. First guard.py uses \b[Ee]\d{3,4}\b to block other employee's IDs before Gemini sees them—testing "show me e012's claims" as Karan gave a refusal with 0 AI calls. Second agent.py stops after 4 AI calls so it can not loop and waste money.
 (4):AI is only allow to read receipt photo. it can never approve a claim. Function decide_claim() takes the decisions. My code flagged the fake order and refused AI to get trick by those fake order.
+(5):The agent cannot approve or reject claims that fail auto-checks—only a human manager can decide them atmanager. This is enforced in links.py using HMAC-SHA256 signed links so nobody can fake or change a link.
 
 4.In gemini_client.py, call_gemini() tries calling Gemini 3 times if there is an error, waiting 1 second and then 2 seconds. If all 3 tries fail it raises GeminiAPIError and handler.py shows a friendly message to the user instead of crashing. I tested this by turning off my Wi-Fi and asking a question in the browser.
 
@@ -51,6 +52,7 @@ For each question, write two or three sentences in your own words, with one real
 6.handbook_search.py uses vector top-k search (TOP_K = 5) in ChromaDB to match by meaning and a Python set in found_rule_ids() to check real rule IDs in one step.
 (3b):My agent relies on a directed graph (LangGraph) with a TypedDict state to pass the conversation, token counts, and steps between model_step and run_tools. In guard.py I used a word-boundary regex \b[Ee]\d{3,4}\b so it catches IDs like E012's or e012 without blocking normal words.
 (4):I used a Python set of pairs built once to catch duplicates. Looking up a claim in a set takes O(1) time so it stays fast.
+(5):Uses HMAC-SHA256 with hmac.compare_digest and a single guarded SQL UPDATE so only the first click counts even if two clicks happen at once.
 
 7.For the question "What is FinnacleDesk?", it used 83 tokens (44 input and 39 output) and took about 1 to 2 seconds. I read these real token numbers directly from usage_metadata in the Gemini response, and @traceable sends the tokens and cost to LangSmith.
 In Module 2 build_index.py embeds the 12 rules once, so each question only embeds the query and searches locally before calling Gemini.
@@ -62,3 +64,4 @@ In Module 2 build_index.py embeds the 12 rules once, so each question only embed
 (3a):I built get_my_expense_claims in server.py while mcp_runtime.py and the 7 tests in test_module3a.py were given.
 (3b):module-3b tag I built guard.py and agent.py while the other files and 12 tests were given. I fixed Kiro's regex to \b[Ee]\d{3,4}\b and made it rename its tool_step function to run_tools so it wouldn't clash with the imported helper.
 (4):I built decide_claim() in claim_rules.py while the receipt reader, database, and 11 tests were given. Kiro only asked 3 questions at the start so I packed the missing edge cases—exact meal limits, unknown grades going to a manager, and using a set for duplicates into my answers before letting it write code.
+(5):Built the 4 functions in links.py and verified them with all 59 tests and browser checks.
