@@ -57,7 +57,7 @@ In Module 2 build_index.py embeds the 12 rules once, so each question only embed
 (4):Reading a receipt photo RC-14.png took 1 Gemini call. Once confirmed deciding and filing the claim took 0 AI calls, 0 tokens and 0.01 seconds because it runs purely in Python.
 
 8.
-(1):module-1 tag I built the Gemini call with 3 retries and a growing wait and wired it into handle() while the chat page and server were given. I verified it by turning off Wi-Fi to test the error handling and running check.py.
+(1):module-1 tag I built the Gemini call with 3 retries and a growing wait and wired it into handle() while the chat page and server were given. I verified it by turning off Wi-Fi to test the error handling and running Pcheck.py.
 (2): wrote split_into_rules() in build_index.py (12 rules) and search()/found_rule_ids() in handbook_search.py; the rest was given. I used Kiro (guide-docs), rejected its Q2 suggestion to stop at non-rule headings and kept the missing-index error visible.
 (3a):I built get_my_expense_claims in server.py while mcp_runtime.py and the 7 tests in test_module3a.py were given.
 (3b):module-3b tag I built guard.py and agent.py while the other files and 12 tests were given. I fixed Kiro's regex to \b[Ee]\d{3,4}\b and made it rename its tool_step function to run_tools so it wouldn't clash with the imported helper.
